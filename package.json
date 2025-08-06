@@ -1,0 +1,53 @@
+{
+  "name": "v2t",
+  "version": "1.0.0",
+  "description": "Multi-language voice-to-text module with real-time transcription and translation support",
+  "main": "index.js",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [
+    "voice-to-text",
+    "speech-recognition",
+    "transcription",
+    "translation",
+    "multi-language",
+    "openai",
+    "whisper",
+    "nextjs",
+    "typescript",
+    "react"
+  ],
+  "author": "",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yourusername/v2t.git"
+  },
+  "bugs": {
+    "url": "https://github.com/yourusername/v2t/issues"
+  },
+  "homepage": "https://github.com/yourusername/v2t#readme",
+  "type": "commonjs",
+  "dependencies": {
+    "@tailwindcss/forms": "^0.5.10",
+    "@tailwindcss/postcss": "^4.1.11",
+    "@types/node": "^24.2.0",
+    "@types/react": "^19.1.9",
+    "@types/react-dom": "^19.1.7",
+    "autoprefixer": "^10.4.21",
+    "next": "^15.4.5",
+    "postcss": "^8.5.6",
+    "react": "^19.1.1",
+    "react-dom": "^19.1.1",
+    "tailwindcss": "^4.1.11",
+    "typescript": "^5.9.2"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
