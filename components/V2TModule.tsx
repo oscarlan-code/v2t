@@ -134,71 +134,121 @@ export default function V2TModule({
   };
 
   return (
-    <div className={`min-h-screen bg-gray-100 p-8 ${className}`}>
-      <div className="max-w-2xl mx-auto">
-        <h1 className="text-3xl font-bold text-center mb-8">Multi-Language Voice to Text</h1>
-        
-        <div className="bg-white rounded-lg p-6 mb-4">
-          <div className="mb-4">
-            <label className="block text-sm font-medium text-gray-700 mb-2">
-              Select Language:
-            </label>
-            <select
-              value={selectedLanguage}
-              onChange={(e) => setSelectedLanguage(e.target.value)}
-              className="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
-            >
-              {LANGUAGES.map((lang) => (
-                <option key={lang.code} value={lang.code}>
-                  {lang.name}
-                </option>
-              ))}
-            </select>
-          </div>
-          
-          <button
-            onClick={isRecording ? stopRecording : startRecording}
-            className={`w-full py-4 px-6 rounded-lg font-medium ${
-              isRecording 
-                ? 'bg-red-500 text-white hover:bg-red-600' 
-                : 'bg-blue-500 text-white hover:bg-blue-600'
-            }`}
-          >
-            {isRecording ? 'Stop Recording' : 'Start Recording'}
-          </button>
-        </div>
-
-        {error && (
-          <div className="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded mb-4">
-            {error}
-          </div>
-        )}
-
-        {showDebug && debug && (
-          <div className="bg-blue-100 border border-blue-400 text-blue-700 px-4 py-3 rounded mb-4 text-sm">
-            Debug: {debug}
-          </div>
-        )}
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <div className="bg-white rounded-lg p-6">
-            <h2 className="text-lg font-semibold mb-3">Original Text</h2>
-            <textarea
-              value={transcript}
-              onChange={(e) => setTranscript(e.target.value)}
-              placeholder="Your voice will appear here..."
-              className="w-full h-32 p-3 border border-gray-300 rounded resize-none"
-            />
+    <div className={`min-h-screen bg-gradient-to-br from-slate-50 to-slate-100 flex items-center justify-center p-6 ${className}`}>
+      <div className="w-full max-w-md">
+        {/* Main Card */}
+        <div className="bg-white rounded-2xl shadow-xl overflow-hidden">
+          {/* Header */}
+          <div className="bg-gradient-to-r from-blue-600 to-blue-700 px-8 py-6 text-white">
+            <div className="flex items-center justify-center mb-4">
+              <div className="w-12 h-12 bg-white/20 rounded-full flex items-center justify-center">
+                <svg className="w-6 h-6" fill="currentColor" viewBox="0 0 20 20">
+                  <path fillRule="evenodd" d="M7 4a3 3 0 016 0v4a3 3 0 11-6 0V4zm4 10.93A7.001 7.001 0 0017 8a1 1 0 10-2 0A5 5 0 015 8a1 1 0 00-2 0 7.001 7.001 0 006 6.93V17H6a1 1 0 100 2h8a1 1 0 100-2h-3v-2.07z" clipRule="evenodd" />
+                </svg>
+              </div>
+            </div>
+            <h1 className="text-2xl font-bold text-center mb-2">Voice to Text</h1>
+            <p className="text-blue-100 text-center text-sm">Speak naturally in any language</p>
           </div>
 
-          <div className="bg-white rounded-lg p-6">
-            <h2 className="text-lg font-semibold mb-3">English Translation</h2>
-            <textarea
-              value={translation}
-              onChange={(e) => setTranslation(e.target.value)}
-              placeholder="English translation will appear here..."
-              className="w-full h-32 p-3 border border-gray-300 rounded resize-none"
-            />
+          {/* Content */}
+          <div className="p-8">
+            {/* Language Selector */}
+            <div className="mb-8">
+              <label className="block text-sm font-semibold text-gray-700 mb-3">
+                Select Language
+              </label>
+              <select
+                value={selectedLanguage}
+                onChange={(e) => setSelectedLanguage(e.target.value)}
+                className="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl text-gray-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all duration-200"
+              >
+                {LANGUAGES.map((lang) => (
+                  <option key={lang.code} value={lang.code}>
+                    {lang.name}
+                  </option>
+                ))}
+              </select>
+            </div>
+            
+            {/* Recording Button */}
+            <div className="mb-8">
+              <button
+                onClick={isRecording ? stopRecording : startRecording}
+                className={`w-full py-4 px-6 rounded-xl font-semibold text-lg transition-all duration-300 transform hover:scale-105 active:scale-95 ${
+                  isRecording 
+                    ? 'bg-red-500 text-white shadow-lg shadow-red-200 hover:bg-red-600' 
+                    : 'bg-blue-500 text-white shadow-lg shadow-blue-200 hover:bg-blue-600'
+                }`}
+              >
+                {isRecording ? (
+                  <div className="flex items-center justify-center">
+                    <div className="w-3 h-3 bg-white rounded-full mr-3 animate-pulse"></div>
+                    <span>Recording...</span>
+                  </div>
+                ) : (
+                  <div className="flex items-center justify-center">
+                    <svg className="w-6 h-6 mr-3" fill="currentColor" viewBox="0 0 20 20">
+                      <path fillRule="evenodd" d="M7 4a3 3 0 016 0v4a3 3 0 11-6 0V4zm4 10.93A7.001 7.001 0 0017 8a1 1 0 10-2 0A5 5 0 015 8a1 1 0 00-2 0 7.001 7.001 0 006 6.93V17H6a1 1 0 100 2h8a1 1 0 100-2h-3v-2.07z" clipRule="evenodd" />
+                    </svg>
+                    <span>Start Recording</span>
+                  </div>
+                )}
+              </button>
+            </div>
+
+            {/* Error Display */}
+            {error && (
+              <div className="mb-6 bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded-xl">
+                <div className="flex items-center">
+                  <svg className="w-5 h-5 mr-3 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                    <path fillRule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clipRule="evenodd" />
+                  </svg>
+                  <span className="text-sm">{error}</span>
+                </div>
+              </div>
+            )}
+
+            {/* Debug Display */}
+            {showDebug && debug && (
+              <div className="mb-6 bg-blue-50 border border-blue-200 text-blue-700 px-4 py-3 rounded-xl">
+                <div className="flex items-center">
+                  <svg className="w-5 h-5 mr-3 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                    <path fillRule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clipRule="evenodd" />
+                  </svg>
+                  <span className="text-sm">{debug}</span>
+                </div>
+              </div>
+            )}
+
+            {/* Results */}
+            {(transcript || translation) && (
+              <div className="space-y-6">
+                {transcript && (
+                  <div className="bg-gray-50 rounded-xl p-6">
+                    <h2 className="text-lg font-semibold text-gray-800 mb-3">Original Text</h2>
+                    <textarea
+                      value={transcript}
+                      onChange={(e) => setTranscript(e.target.value)}
+                      placeholder="Your voice will appear here..."
+                      className="w-full h-24 p-4 bg-white border border-gray-200 rounded-lg text-gray-700 resize-none focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all duration-200"
+                    />
+                  </div>
+                )}
+
+                {translation && (
+                  <div className="bg-gray-50 rounded-xl p-6">
+                    <h2 className="text-lg font-semibold text-gray-800 mb-3">English Translation</h2>
+                    <textarea
+                      value={translation}
+                      onChange={(e) => setTranslation(e.target.value)}
+                      placeholder="English translation will appear here..."
+                      className="w-full h-24 p-4 bg-white border border-gray-200 rounded-lg text-gray-700 resize-none focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all duration-200"
+                    />
+                  </div>
+                )}
+              </div>
+            )}
           </div>
         </div>
       </div>
